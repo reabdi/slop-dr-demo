@@ -1,0 +1,1 @@
+{"id": "get-item-missing", "method": "GET", "path": "/items/{id}", "params": {"id": 999999}, "expect": 404}

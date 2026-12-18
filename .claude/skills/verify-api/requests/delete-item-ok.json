@@ -1,0 +1,1 @@
+{"id": "delete-item-ok", "method": "DELETE", "path": "/items/{id}", "params": {"id": 1}, "expect": 204}

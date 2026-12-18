@@ -1,0 +1,1 @@
+{"id": "create-item-invalid", "method": "POST", "path": "/items", "body": {"quantity": 2}, "expect": 400}

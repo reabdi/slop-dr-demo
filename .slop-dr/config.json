@@ -16,7 +16,16 @@
       ],
       "sensitive": false,
       "stack": "python",
-      "trust_level": 0
+      "trust_level": 0,
+      "commands": {
+        "verify": "cd api && python3 -m unittest",
+        "doctor": "python3 .claude/skills/verify-api/call.py .claude/skills/verify-api/requests/health.json"
+      },
+      "verify": {
+        "coverage_exclude": [
+          "api/pantry/__init__.py"
+        ]
+      }
     },
     {
       "kind": "ui",
@@ -46,6 +55,15 @@
           "by": "agent",
           "date": "2026-12-17"
         }
+      },
+      "commands": {
+        "verify": "cd web && npm test",
+        "doctor": "node .claude/skills/verify-web/control.mjs doctor"
+      },
+      "verify": {
+        "coverage_exclude": [
+          "web/eslint.config.js"
+        ]
       }
     }
   ],
