@@ -1,0 +1,26 @@
+{
+  "commit": "f4c46af513aa052f32df84d3693f95abdfc32cb5",
+  "replay_agreement": {
+    "cases": 0,
+    "disagree": []
+  },
+  "sabotage": [
+    {
+      "caught": true,
+      "mutation": "renamed name to title in the GET /items and GET /items/{id} responses"
+    },
+    {
+      "caught": true,
+      "mutation": "POST /items returns 200, not 201"
+    },
+    {
+      "caught": true,
+      "mutation": "dropped the required name validation"
+    }
+  ],
+  "stability": {
+    "runs": 3,
+    "unstable": []
+  },
+  "version": 1
+}
