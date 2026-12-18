@@ -8,6 +8,7 @@ import os
 import re
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
 
 from pantry import db, items
 from pantry.export import export_csv
@@ -18,7 +19,7 @@ ITEM_PATH = re.compile(r"^/items/(\d+)$")
 class Handler(BaseHTTPRequestHandler):
     db_path = os.environ.get("PANTRY_DB", "pantry.sqlite3")
 
-    def send(self, status, body, content_type="application/json"):
+    def send(self, status: int, body: Any, content_type: str = "application/json") -> None:
         data = body.encode() if isinstance(body, str) else json.dumps(body).encode()
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -27,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def do_GET(self):
+    def do_GET(self) -> None:
         if self.path == "/health":
             return self.send(200, {"status": "ok"})
         if self.path == "/export.csv":
@@ -43,7 +44,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, item)
         self.send(404, {"error": "not found"})
 
-    def do_POST(self):
+    def do_POST(self) -> None:
         if self.path != "/items":
             return self.send(404, {"error": "not found"})
         length = int(self.headers.get("Content-Length", 0))
@@ -58,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(400, {"error": str(err)})
         self.send(201, item)
 
-    def do_DELETE(self):
+    def do_DELETE(self) -> None:
         match = ITEM_PATH.match(self.path)
         if not match:
             return self.send(404, {"error": "not found"})
@@ -67,11 +68,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(404, {"error": "no such item"})
         self.send(204, "")
 
-    def log_message(self, format, *args):  # noqa: A002
+    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
         pass  # keep test output quiet
 
 
-def main():
+def main() -> None:
     port = int(os.environ.get("PANTRY_PORT", "8000"))
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"pantry api listening on http://127.0.0.1:{port}", flush=True)

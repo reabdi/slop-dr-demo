@@ -4,10 +4,11 @@ import csv
 import io
 import os
 import sqlite3
+from typing import Any
 
 
-def export_csv(db_path):
-    rows = []
+def export_csv(db_path: str) -> str:
+    rows: list[Any] = []
     # No database yet means an empty pantry: export the header only.
     if os.path.exists(db_path):
         # Read-only, so an export can never change or create the database.

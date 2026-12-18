@@ -1,13 +1,17 @@
 """Pantry items: validation and storage."""
 
+import sqlite3
 from datetime import date
+from typing import Any
+
+Item = dict[str, Any]
 
 
 class ValidationError(ValueError):
     pass
 
 
-def validate(payload):
+def validate(payload: object) -> Item:
     if not isinstance(payload, dict):
         raise ValidationError("body must be a JSON object")
     name = payload.get("name")
@@ -20,12 +24,12 @@ def validate(payload):
     if expires is not None:
         try:
             date.fromisoformat(expires)
-        except (TypeError, ValueError):
-            raise ValidationError("expires must be a date like 2026-12-31")
+        except (TypeError, ValueError) as err:
+            raise ValidationError("expires must be a date like 2026-12-31") from err
     return {"name": name.strip(), "quantity": quantity, "expires": expires}
 
 
-def list_items(conn):
+def list_items(conn: sqlite3.Connection) -> list[Item]:
     rows = conn.execute(
         "SELECT id, name, quantity, expires FROM items"
         " ORDER BY expires IS NULL, expires, name"
@@ -33,14 +37,14 @@ def list_items(conn):
     return [dict(row) for row in rows]
 
 
-def get_item(conn, item_id):
+def get_item(conn: sqlite3.Connection, item_id: int) -> Item | None:
     row = conn.execute(
         "SELECT id, name, quantity, expires FROM items WHERE id = ?", (item_id,)
     ).fetchone()
     return dict(row) if row else None
 
 
-def add_item(conn, payload):
+def add_item(conn: sqlite3.Connection, payload: object) -> Item:
     item = validate(payload)
     cur = conn.execute(
         "INSERT INTO items (name, quantity, expires) VALUES (?, ?, ?)",
@@ -50,7 +54,7 @@ def add_item(conn, payload):
     return {"id": cur.lastrowid, **item}
 
 
-def delete_item(conn, item_id):
+def delete_item(conn: sqlite3.Connection, item_id: int) -> bool:
     cur = conn.execute("DELETE FROM items WHERE id = ?", (item_id,))
     conn.commit()
     return cur.rowcount > 0
