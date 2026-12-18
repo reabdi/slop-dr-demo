@@ -34,6 +34,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install ruff==0.17.7 mypy==2.4.1
-      - run: ruff check .
+      # TID251 (open SQLite only through pantry.db.connect) has one known exception, the
+      # read-only export, recorded in .slop-dr/baseline/. The ratchet in slop-dr.yml enforces
+      # TID251 against that baseline, so this plain run skips only that rule id.
+      - run: ruff check --extend-ignore TID251 .
       - run: mypy .
       - run: python -m unittest

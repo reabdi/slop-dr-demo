@@ -1,0 +1,8 @@
+{
+  "paths": {
+    "api/pantry/export.py": 1
+  },
+  "rule": "TID251",
+  "tool": "ruff",
+  "total": 1
+}

@@ -9,7 +9,14 @@ target-version = "py311"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "A", "SIM", "RUF"]
+select = ["E", "F", "W", "I", "B", "UP", "A", "SIM", "RUF", "TID251"]
+
+[tool.ruff.lint.per-file-ignores]
+# The helper itself is the one place allowed to open SQLite.
+"pantry/db.py" = ["TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"sqlite3.connect".msg = "Open SQLite with pantry.db.connect(), which creates the schema and sets the row factory."
 
 [tool.mypy]
 strict = true

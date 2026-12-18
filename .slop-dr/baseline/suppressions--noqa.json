@@ -1,0 +1,8 @@
+{
+  "paths": {
+    "api/pantry/server.py": 1
+  },
+  "rule": "noqa",
+  "tool": "suppressions",
+  "total": 1
+}

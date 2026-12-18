@@ -1,5 +1,12 @@
 {
-  "checks": [],
+  "checks": [
+    {
+      "tool": "ruff",
+      "format": "ruff",
+      "command": "ruff check --output-format json .",
+      "cwd": "api"
+    }
+  ],
   "components": [
     {
       "kind": "api",

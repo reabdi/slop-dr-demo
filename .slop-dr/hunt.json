@@ -4,10 +4,10 @@
     "component": "api",
     "claim": "The standard-library-only rule for the API is prose that nothing checks; no file breaks it yet",
     "evidence": [
-      "AGENTS.md:10 `Keep the API on the standard library: no Flask, no requests.`"
+      "AGENTS.md:8 `Keep the API on the standard library: no Flask, no requests.`"
     ],
     "count": 0,
-    "remedy": "ban `flask` and `requests` with Ruff banned-api (TID251) once api has a Ruff config",
+    "remedy": "ban `flask` and `requests` in the existing Ruff banned-api table (TID251)",
     "effort": "S",
     "confidence": "certain"
   }

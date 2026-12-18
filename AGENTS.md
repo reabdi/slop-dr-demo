@@ -5,8 +5,6 @@ standard-library HTTP API over SQLite; `web/` is a TypeScript page that calls it
 
 ## Rules
 
-- Never call `sqlite3.connect` directly. Open connections with `pantry.db.connect()`, which
-  creates the schema and returns rows as `sqlite3.Row`.
 - Keep the API on the standard library: no Flask, no requests.
 - Error responses are JSON objects with an `error` key.
 
