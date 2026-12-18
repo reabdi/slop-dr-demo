@@ -46,6 +46,13 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertIn("error", json.loads(body))
 
+    def test_cors_preflight_allows_the_page_to_post_and_delete(self) -> None:
+        req = urllib.request.Request(self.base + "/items", method="OPTIONS")
+        with urllib.request.urlopen(req) as resp:
+            self.assertEqual(resp.status, 204)
+            self.assertEqual(resp.headers["Access-Control-Allow-Methods"], "GET, POST, DELETE")
+            self.assertEqual(resp.headers["Access-Control-Allow-Headers"], "Content-Type")
+
     def test_export_csv(self) -> None:
         self.call("POST", "/items", {"name": "oats", "quantity": 2})
         status, body = self.call("GET", "/export.csv")

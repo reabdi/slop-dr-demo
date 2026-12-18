@@ -1,0 +1,1 @@
+{"id": "preflight-items", "method": "OPTIONS", "path": "/items", "headers": {"Origin": "http://127.0.0.1:8080", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}, "expect": 204}
