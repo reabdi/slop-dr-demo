@@ -68,6 +68,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(404, {"error": "no such item"})
         self.send(204, "")
 
+    def do_OPTIONS(self) -> None:
+        # The page is served from another port, so before a JSON POST or a DELETE the
+        # browser asks first (a CORS preflight). Without this answer it sends nothing.
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, DELETE")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
         pass  # keep test output quiet
 
