@@ -1,0 +1,50 @@
+{
+  "checks": [],
+  "components": [
+    {
+      "kind": "api",
+      "name": "api",
+      "paths": [
+        "api/**"
+      ],
+      "sensitive": false,
+      "stack": "python",
+      "trust_level": 0
+    },
+    {
+      "kind": "ui",
+      "name": "web",
+      "paths": [
+        "web/**"
+      ],
+      "sensitive": false,
+      "stack": "typescript",
+      "trust_level": 0,
+      "declared": {
+        "l1.banned_api_list": {
+          "result": "fail",
+          "evidence": "web/eslint.config.js:4 `export default tseslint.config(` loads only the stock presets js.configs.recommended and tseslint.configs.recommended, with no project rules, plugins or files scoping",
+          "by": "agent",
+          "date": "2026-12-17"
+        },
+        "l1.boundaries_declared": {
+          "result": "fail",
+          "evidence": "web/eslint.config.js:4 `export default tseslint.config(` loads only the stock presets js.configs.recommended and tseslint.configs.recommended, with no project rules, plugins or files scoping",
+          "by": "agent",
+          "date": "2026-12-17"
+        },
+        "l2.custom_rules_present": {
+          "result": "fail",
+          "evidence": "web/eslint.config.js:4 `export default tseslint.config(` loads only the stock presets js.configs.recommended and tseslint.configs.recommended, with no project rules, plugins or files scoping",
+          "by": "agent",
+          "date": "2026-12-17"
+        }
+      }
+    }
+  ],
+  "exclude": [],
+  "guardrail_changes": "observe",
+  "revert_window": 200,
+  "reviewed": true,
+  "version": 1
+}
