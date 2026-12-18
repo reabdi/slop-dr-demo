@@ -52,11 +52,11 @@ After Add, the list holds `demo rice x1: ...` and the form is empty. The second 
 reload, is the side effect: the item was stored by the API, not only drawn.
 
 ## Gotchas
-- Found when this map was written: the Add form saves nothing. The page (port 8080) and the API
-  (port 8000) are different origins, so before the JSON `POST` the browser sends a CORS
-  preflight, `OPTIONS /items`, and the API answers 501. The fetch fails with no message on the
-  page; only reading the list again shows nothing was added. `call` and `curl` never send a
-  preflight, so only the browser shows this.
+- The page and the API run on different ports, so before a JSON `POST` the browser sends a CORS
+  preflight, `OPTIONS /items`. If the API does not answer it, the fetch fails with no message on
+  the page and nothing is added; read the list again, after a reload, to see it. `call` and
+  `curl` never send a preflight, so only the browser shows this (found by verify-init; the API
+  answers it since the CORS fix).
 - An empty list and the use-soon line can both look right on a page whose script never ran (a
   stale or missing `web/dist/`): check `doctor`'s freshness line first.
 - Labels depend on today's date; drive with dates far in the future, or compare with `daysLeft`.
