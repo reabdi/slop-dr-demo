@@ -1,0 +1,2 @@
+- Judgement: api, `api/pantry/db.py`: `connect()` has no read-only mode, so `api/pantry/export.py` opens SQLite itself to get one. The rule in AGENTS.md and the code disagree, and agents will copy whichever they read last; give `connect()` a read-only option.
+- Judgement: api, `api/pantry/server.py`: `Handler.db_path` is read from `PANTRY_DB` once, when the module is imported, so setting the variable later (as a test or script might) changes nothing; agents will expect it to.
