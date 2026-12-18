@@ -12,6 +12,7 @@ from typing import Any
 
 from pantry import db, items
 from pantry.export import export_csv
+from pantry.stats import pantry_stats
 
 ITEM_PATH = re.compile(r"^/items/(\d+)$")
 
@@ -31,6 +32,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         if self.path == "/health":
             return self.send(200, {"status": "ok"})
+        if self.path == "/stats":
+            return self.send(200, pantry_stats(self.db_path))
         if self.path == "/export.csv":
             return self.send(200, export_csv(self.db_path), "text/csv")
         with closing(db.connect(self.db_path)) as conn:
