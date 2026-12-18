@@ -1,0 +1,1 @@
+{"id": "create-item-ok", "method": "POST", "path": "/items", "body": {"name": "demo lentils", "quantity": 2, "expires": "2030-01-31"}, "expect": 201}
