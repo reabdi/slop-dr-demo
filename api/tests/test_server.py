@@ -11,19 +11,19 @@ from pantry.server import Handler
 
 
 class ServerTest(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         handler = type("TestHandler", (Handler,), {"db_path": str(Path(self.tmp.name) / "t.db")})
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.base = f"http://127.0.0.1:{self.server.server_port}"
 
-    def tearDown(self):
+    def tearDown(self) -> None:
         self.server.shutdown()
         self.server.server_close()
         self.tmp.cleanup()
 
-    def call(self, method, path, body=None):
+    def call(self, method: str, path: str, body: object = None) -> tuple[int, str]:
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(self.base + path, data=data, method=method)
         try:
@@ -32,7 +32,7 @@ class ServerTest(unittest.TestCase):
         except urllib.error.HTTPError as err:
             return err.code, err.read().decode()
 
-    def test_create_read_delete(self):
+    def test_create_read_delete(self) -> None:
         status, body = self.call("POST", "/items", {"name": "rice", "expires": "2027-03-01"})
         self.assertEqual(status, 201)
         item_id = json.loads(body)["id"]
@@ -41,17 +41,17 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.call("DELETE", f"/items/{item_id}")[0], 204)
         self.assertEqual(self.call("GET", f"/items/{item_id}")[0], 404)
 
-    def test_bad_input_is_a_400_with_an_error(self):
+    def test_bad_input_is_a_400_with_an_error(self) -> None:
         status, body = self.call("POST", "/items", {"quantity": 3})
         self.assertEqual(status, 400)
         self.assertIn("error", json.loads(body))
 
-    def test_export_csv(self):
+    def test_export_csv(self) -> None:
         self.call("POST", "/items", {"name": "oats", "quantity": 2})
         status, body = self.call("GET", "/export.csv")
         self.assertEqual(status, 200)
         self.assertEqual(body.splitlines(), ["id,name,quantity,expires", "1,oats,2,"])
 
-    def test_export_csv_before_any_item(self):
+    def test_export_csv_before_any_item(self) -> None:
         status, body = self.call("GET", "/export.csv")
         self.assertEqual((status, body), (200, "id,name,quantity,expires\r\n"))

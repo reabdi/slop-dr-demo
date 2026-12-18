@@ -1,5 +1,1 @@
-[
-  {"item": "api: 2 test files (api/tests/test_items.py", "why": "the API's 8 tests run only when someone remembers to, so a change that breaks an endpoint merges green; this is the cheapest fix and guards the most code"},
-  {"item": "api l2.linter_configured", "why": "nothing lints the Python half of the product, and the linter is what the sqlite3 rule will be written in"},
-  {"item": "api l2.typechecker_configured", "why": "no function in api/pantry is annotated or type-checked, so a wrong type reaches the tests or production unseen"}
-]
+[]

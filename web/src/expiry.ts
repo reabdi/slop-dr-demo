@@ -17,7 +17,7 @@ function plural(n: number, word: string): string {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
-export function label(item, today) {
+export function label(item: Item, today: Date): string {
   if (!item.expires) return "keeps";
   const days = daysLeft(item.expires, today);
   if (days < 0) return `expired ${plural(-days, "day")} ago`;

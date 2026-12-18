@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS items (
 """
 
 
-def connect(path):
+def connect(path: str) -> sqlite3.Connection:
     """Open the database, create the schema if needed, return rows as sqlite3.Row."""
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row

@@ -22,3 +22,18 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff==0.17.7 mypy==2.4.1
+      - run: ruff check .
+      - run: mypy .
+      - run: python -m unittest
