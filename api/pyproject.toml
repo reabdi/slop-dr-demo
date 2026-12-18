@@ -1,0 +1,5 @@
+[project]
+name = "pantry-api"
+version = "0.1.0"
+description = "A small pantry tracker API on the Python standard library."
+requires-python = ">=3.11"

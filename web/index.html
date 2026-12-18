@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pantry</title>
+  </head>
+  <body>
+    <h1>Pantry</h1>
+    <p id="soon"></p>
+    <ul id="items"></ul>
+    <form id="add">
+      <label>Name <input name="name" required /></label>
+      <label>Quantity <input name="quantity" type="number" min="0" value="1" /></label>
+      <label>Expires <input name="expires" type="date" /></label>
+      <button>Add</button>
+    </form>
+    <script type="module" src="dist/src/main.js"></script>
+  </body>
+</html>
