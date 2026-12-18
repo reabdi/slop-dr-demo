@@ -55,6 +55,15 @@
           "by": "agent",
           "date": "2026-12-17"
         }
+      },
+      "commands": {
+        "verify": "cd web && npm test",
+        "doctor": "node .claude/skills/verify-web/control.mjs doctor"
+      },
+      "verify": {
+        "coverage_exclude": [
+          "web/eslint.config.js"
+        ]
       }
     }
   ],

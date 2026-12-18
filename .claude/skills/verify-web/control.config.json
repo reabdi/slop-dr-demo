@@ -1,0 +1,12 @@
+{
+  "baseUrl": "http://127.0.0.1:8080/",
+  "port": 9333,
+  "playwrightFrom": "web",
+  "freshness": {
+    "mode": "stamp",
+    "file": "web/dist/src/main.js",
+    "sources": [
+      "web/src"
+    ]
+  }
+}
