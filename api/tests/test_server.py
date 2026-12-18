@@ -53,6 +53,12 @@ class ServerTest(unittest.TestCase):
             self.assertEqual(resp.headers["Access-Control-Allow-Methods"], "GET, POST, DELETE")
             self.assertEqual(resp.headers["Access-Control-Allow-Headers"], "Content-Type")
 
+    def test_stats_counts_items(self) -> None:
+        self.call("POST", "/items", {"name": "old milk", "expires": "2020-01-01"})
+        self.call("POST", "/items", {"name": "salt"})
+        status, body = self.call("GET", "/stats")
+        self.assertEqual((status, json.loads(body)), (200, {"items": 2, "expired": 1}))
+
     def test_export_csv(self) -> None:
         self.call("POST", "/items", {"name": "oats", "quantity": 2})
         status, body = self.call("GET", "/export.csv")
